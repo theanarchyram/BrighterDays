@@ -1712,9 +1712,16 @@ function signIn(first,after){
 function snapshot(){const c=cust;return{day:S.day,phase:S.phase,purse:S.purse,rep:S.rep,user:S.username,listed:!!(USERID&&S.username),posters:S.posters.map(p=>p.name+' ('+p.crime+')'),wanted:cust&&cust.wantedId||null,level:S.level,perks:S.perks,weather:S.weather,season:season().n,bounties:S.bounties,forge:S.forge,def:S.def,heats:S.heats,yardLeft:S.yard&&S.yard.left,orders:S.orders.length,loan:S.loan,served:S.served,perDay:perDay(),sick:S.sick,guard:S.guard,lanterns:S.lanterns,sign:S.sign,stock:Object.assign({},S.stock),news:S.news.t,view,offer,
  customer:c?{kind:c.kind,arch:c.arch,item:c.item||null,price:c.price||null,limit:c.limit||null,patience:c.patience,state:c.state}:null,
  recent:S.today.log.slice(0,5),errors:ERRS.slice(),screen:innerWidth+'x'+innerHeight,ua:navigator.userAgent.slice(0,160)};}
+/* Support and feedback go to this address. */
+const SUPPORT_EMAIL='support@leveronestudios.com';
+function mailSupport(subject,body){
+ body=String(body||'');const max=1600;
+ if(body.length>max)body=body.slice(0,max)+'\n\n(Report shortened. Paste the full copy here if you can.)';
+ const a=document.createElement('a');a.href='mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+}
 function openBug(){
  if(thiefTimer)return;
- modal('<h2>Report a bug</h2><p class="mk">Say what happened and what you expected instead.</p>'+
+ modal('<h2>Report a bug</h2><p class="mk">Say what happened and what you expected instead. For anything else, email <b>'+SUPPORT_EMAIL+'</b>.</p>'+
   '<label>Kind of problem<select class="field" id="bugCat"><option>Gameplay</option><option>Visual</option><option>Stuck or frozen</option><option>Balance</option><option>Other</option></select></label>'+
   '<label>What went wrong?<textarea class="field" id="bugTxt" maxlength="1500" placeholder="The thief button stopped responding after..."></textarea></label>'+
   '<label class="chk"><input type="checkbox" id="bugState" checked>Attach game details (day, purse, stock, current customer)</label>',
@@ -1733,8 +1740,8 @@ async function sendBug(){
  }
  const text='Bug report, '+rep.category+' (v'+GAME_VERSION+')\n'+rep.text+(rep.state?'\n\nDetails: '+JSON.stringify(rep.state):'');
  $('modal').classList.remove('on');
- modal('<h2>Copy this report</h2><p class="mk">It couldn\u2019t be sent from this view. Copy it and send it to the developer.</p><textarea class="field" id="bugCopy" readonly>'+esc(text)+'</textarea>',
-  [{l:'Close'},{l:'Copy',c:'green',keep:true,f:()=>{const t=$('bugCopy');t.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Copied.'),()=>{if(!ok)toast('Select the text and copy it.');});else toast(ok?'Copied.':'Select the text and copy it.');}}]);
+ modal('<h2>Copy this report</h2><p class="mk">It couldn\u2019t be sent from this view. Copy it and email it to <b>'+SUPPORT_EMAIL+'</b>, or tap Email it.</p><textarea class="field" id="bugCopy" readonly>'+esc(text)+'</textarea>',
+  [{l:'Close'},{l:'Email it',keep:true,f:()=>mailSupport('Brighter Days bug report',text)},{l:'Copy',c:'green',keep:true,f:()=>{const t=$('bugCopy');t.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Copied.'),()=>{if(!ok)toast('Select the text and copy it.');});else toast(ok?'Copied.':'Select the text and copy it.');}}]);
 }
 async function showReports(){
  if(!DB)return;

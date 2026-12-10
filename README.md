@@ -30,6 +30,10 @@ When played through the WordPress plugin, players can create an account in the g
 
 Signed-in players are listed on the Exchange leaderboard. Still on the deployment task list: sending bug reports. Guest saves stay on each device, in three slots.
 
+## Support and feedback
+
+Email **support@leveronestudios.com**. In the game, **Bug?** opens the bug report, which can also send it to this address.
+
 ## Credits
 
 Created by **LeverOne Studios**.

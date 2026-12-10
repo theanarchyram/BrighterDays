@@ -29,6 +29,10 @@ The plugin updates itself from the releases on GitHub (theanarchyram/BrighterDay
 3. Create a page (for example "Play Brighter Days") and add [brighter_days].
 4. Put [brighter_days_banner link="/play-brighter-days/"] on your homepage.
 
+== Support ==
+
+For support and feedback, email support@leveronestudios.com.
+
 == Credits ==
 
 Brighter Days is created by LeverOne Studios.
